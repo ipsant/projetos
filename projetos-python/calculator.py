@@ -1,46 +1,32 @@
-print("===============")
-print("  CALCULADORA  ")
-print("===============")
-# Função para validar a entrada numérica do usuário
 def get_number(prompt):
     while True:
-        # Obter a entrada do usuário
         user_input = input(prompt)
-        # Use um bloco try para capturar erros durante a conversão de ponto flutuante
         try:
             return float(user_input)
         except ValueError:
-            print("Entrada inválida. POr favor, insira um número válido")
+            print("Invalid input. Please enter a valid number.")
 
-# Obter e validar a entrada do usuário para o primeiro e o segundo número
-number1 = get_number("Por favor, digite o primeiro número: ")
-number2 = get_number("Por favor, digite o segundo número: ")
+number1 = get_number("Please enter the firts number: ")
+number2 = get_number("Please enter the second number: ")
 
-# Liste as operações válidas
-valid_operations = ["somar", "subtrair", "multiplicar", "dividir"]
+valid_operation = ["+", "-", "*", "/"]
 while True:
-    # Obter a entrada de operação do usuário
-    operation = input("Escolha uma operação (somar, subtrair, multiplicar, dividir)")
-    # Verifocar se é válido
-    if operation in valid_operations:
+    operation = input("Choose an operation ( +, -, * or / ) : ")
+    if operation in valid_operation:
         break
     else:
-        # Erro de operação inválida
-        print("Operação inválida. Por favor, escolha uma das seguintes opções: somar, subtrair, multiplicar ou dividir ")
+        print("Invalid operation. Please choose one of the following: +, -, * or /.")
 
-# Execute a operação escolhida usando verificações condicionais e armazene o resultado para uso posterior.
-if operation == "somar":
+if operation == "+":
     result = number1 + number2
-elif operation == "subtrair":
+elif operation == "-":
     result = number1 - number2
-elif operation == "multiplicar":
+elif operation == "*":
     result = number1 * number2
-elif operation == "dividir":
-    # Lidar com divisão por zero
+elif operation == "/":
     if number2 != 0:
         result = number1 / number2
     else:
-        result = "indefinido (não pode ser dividido por zero)"
+        result = "Undefined (Cannot divide by zero)"
 
-# Exibir o resultado
-print(f"O resultado de {operation} {number1} and {number2} é: {result}")
+print(f"Result: {number1} {operation} {number2} = {result}")
