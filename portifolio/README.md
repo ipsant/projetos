@@ -53,12 +53,12 @@ portfolio-italo-prado/
 O site é estático e **não envia dados para nenhum servidor**. Ao clicar em **"Abrir e-mail com a mensagem"**:
 
 1. O JavaScript confere os campos obrigatórios (nome e e-mail) e mostra mensagens de erro acessíveis quando necessário.
-2. Com os dados válidos, o navegador é direcionado para um link `mailto:italicoprado@outlook.com` com assunto e corpo já preenchidos (saudação, nome, e-mail e a mensagem opcional).
+2. Com os dados válidos, o navegador é direcionado para um link `mailto:italoprado@outlook.com` com assunto e corpo já preenchidos (saudação, nome, e-mail e a mensagem opcional).
 3. O aplicativo de e-mail configurado no computador abre uma janela de composição. **O envio só acontece depois que a pessoa revisa e confirma por lá.**
 
 Limitações:
 
-- É preciso ter um aplicativo de e-mail configurado no dispositivo. Se nenhum abrir, use o endereço `italicoprado@outlook.com` ou o botão "Copiar e-mail" e escreva diretamente.
+- É preciso ter um aplicativo de e-mail configurado no dispositivo. Se nenhum abrir, use o endereço `italoprado@outlook.com` ou o botão "Copiar e-mail" e escreva diretamente.
 - Mensagens muito longas podem esbarrar no limite de tamanho de URLs de alguns aplicativos de e-mail. Nesse caso, prefira escrever direto no e-mail.
 - Sem JavaScript, o formulário usa o envio nativo do navegador para o mesmo `mailto:` e a validação nativa dos campos obrigatórios.
 - Não há confirmação de entrega, histórico nem cópia no site: tudo depende do aplicativo de e-mail de quem escreve.
