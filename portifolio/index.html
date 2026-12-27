@@ -1,107 +1,469 @@
-<!DOCTYPE html>
-<html lang="pt-br">
+<!doctype html>
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ítalo Prado | Desenvolvedor Front-end</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Italo Prado | Desenvolvedor Front-end Júnior</title>
+  <meta name="description" content="Portfólio de Italo Prado, desenvolvedor front-end júnior. Interfaces com HTML, CSS e JavaScript, com foco em acessibilidade, responsividade e código limpo.">
+  <meta name="author" content="Italo Prado">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" id="meta-cor-tema" content="#0b0f0d">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Italo Prado">
+  <meta property="og:title" content="Italo Prado | Desenvolvedor Front-end Júnior">
+  <meta property="og:description" content="Conheça o portfólio de Italo Prado, desenvolvedor front-end júnior. HTML, CSS e JavaScript com foco em interfaces acessíveis e responsivas.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Italo Prado | Desenvolvedor Front-end Júnior">
+  <meta name="twitter:description" content="Portfólio de Italo Prado, desenvolvedor front-end júnior: HTML, CSS e JavaScript com foco em acessibilidade e responsividade.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script>
+    (function () {
+      const raiz = document.documentElement;
+      raiz.classList.add('js');
+      const prefereClaro = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      let tema = prefereClaro ? 'claro' : 'escuro';
+      try {
+        const salvo = localStorage.getItem('italo-portfolio-tema');
+        if (salvo === 'claro' || salvo === 'escuro') {
+          tema = salvo;
+        }
+      } catch (erro) {
+        /* Sem acesso ao localStorage: segue a preferência do sistema. */
+      }
+      raiz.setAttribute('data-tema', tema);
+      const meta = document.getElementById('meta-cor-tema');
+      if (meta) {
+        meta.setAttribute('content', tema === 'claro' ? '#f4f0e6' : '#0b0f0d');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
+  <a class="pular-link" href="#conteudo">Pular para o conteúdo</a>
 
-<!-- HEADER -->
-    <header>
-        <nav class="navbar">
-            <div class="logo">
-                    <a href="#">&lt;ipsant/&gt;</a>
-            </div>
-            <div class="menu">
-                <ul>
-                    <li><a href="#sobre">Sobre</a></li>
-                    <li><a href="#skills">Skills</a></li>
-                    <li><a href="#projetos">Projetos</a></li>
-                    <li><a href="#contatos">Contatos</a></li>
-                </ul>
-            </div>
-        </nav>
-    </header>
+  <header class="cabecalho" id="cabecalho">
+    <div class="container cabecalho-interno">
+      <a class="marca" href="#inicio" aria-label="Italo Prado, ir para o início">
+        <span class="marca-simbolo" aria-hidden="true">IP</span>
+        <span class="marca-nome">Italo Prado</span>
+      </a>
 
-    <main>
+      <nav class="navegacao" id="menu-principal" aria-label="Navegação principal">
+        <ul class="navegacao-lista">
+          <li><a class="navegacao-link" href="#inicio">Início</a></li>
+          <li><a class="navegacao-link" href="#sobre">Sobre</a></li>
+          <li><a class="navegacao-link" href="#habilidades">Habilidades</a></li>
+          <li><a class="navegacao-link" href="#projeto">Projeto</a></li>
+          <li><a class="navegacao-link" href="#contato">Contato</a></li>
+        </ul>
+      </nav>
 
-        <!-- HERO -->
-        <section class="hero">
-            
-            <h1>Ítalo Prado</h1>
-            <p>
-                Apaixonado por tecnologia e sempre em busca de conhecimento.
-            </p>
+      <div class="cabecalho-acoes">
+        <button class="icone-botao botao-tema" id="botao-tema" type="button" aria-label="Alternar tema">
+          <svg class="icone-tema icone-tema--sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"></path>
+          </svg>
+          <svg class="icone-tema icone-tema--lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"></path>
+          </svg>
+        </button>
 
-            <img src="imagens/foto-perfil-quadrada.jpeg" alt="Ítalo Prado" class="avatar">
+        <button class="icone-botao botao-menu" id="botao-menu" type="button" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menu">
+          <span class="menu-linhas" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
 
-            <p>
-                Desenvolvedor front-end em formação e estudante de Análise e Desenvolvimento de Sistemas.
-            </p>
-                <a href="#" download="#" class="download">Currículo</a>
-        </section>
-
-        <!-- SOBRE -->
-        <section class="sobre" id="sobre">
-            <h2>Sobre</h2>
-            <p>
-                Olá, me chamo Ítalo Prado. Atualmente sou estudante de Análise e Desenvolvimento de Sistemas, HTML, CSS e JavaScript. Estou construindo meu portfólio para compartilhar meus conhecimentos e minha evolução como desenvolvedor.
-            </p>
-        </section>
-
-        <!-- SKILLS -->
-        <section class="skills" id="skills">
-            <h2>Skills</h2>
-            <ul>
-                <li>HTML5</li>
-                <li>CSS3</li>
-                <li>Git</li>
-                <li>GitHub</li>
+  <main id="conteudo" tabindex="-1">
+    <section class="hero" id="inicio" data-secao aria-labelledby="titulo-hero" tabindex="-1">
+      <div class="container hero-grade">
+        <div class="hero-conteudo">
+          <p class="hero-rotulo anima anima-1"><span class="marca-traco" aria-hidden="true"></span> Portfólio pessoal <span aria-hidden="true">/</span> Front-end</p>
+          <h1 class="hero-titulo anima anima-2" id="titulo-hero">
+            <span class="hero-nome">Italo</span>
+            <span class="hero-sobrenome"><em>Prado</em><span class="hero-asterisco" aria-hidden="true">*</span></span>
+          </h1>
+          <p class="hero-cargo anima anima-3"><span class="hero-cargo-marca" aria-hidden="true">//</span> Desenvolvedor Front-end Júnior</p>
+          <p class="hero-texto anima anima-4">Construo interfaces claras, responsivas e acessíveis com HTML, CSS e JavaScript. Este portfólio é o meu projeto em destaque e foi feito do zero, sem frameworks.</p>
+          <div class="hero-acoes anima anima-5">
+            <a class="botao botao--primario" href="#projeto">
+              Ver projeto em destaque
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"></path></svg>
+            </a>
+            <a class="botao botao--secundario" href="#contato">Fale comigo</a>
+          </div>
+          <div class="hero-stack anima anima-6">
+            <span class="hero-stack-rotulo" aria-hidden="true">Stack</span>
+            <ul class="hero-stack-lista" aria-label="Tecnologias do portfólio">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+              <li>Git</li>
+              <li>GitHub</li>
             </ul>
-        </section>
+          </div>
+        </div>
 
-        <!-- PROJETOS -->
-        <section class="projetos" id="projetos">
-            <h2>Projetos</h2>
-            <div class="card">
-                <h3>Projeto 1</h3>
+        <div class="hero-arte anima anima-arte" aria-hidden="true">
+          <div class="hero-arte-moldura"></div>
 
-                    <img src="#" alt="prévia do projeto">
+          <div class="hero-chip">
+            <span class="hero-chip-ponto"></span>
+            <span>HTML, CSS e JS puros</span>
+          </div>
 
-                <p>"Descrição do projeto aqui."</p>
-                    <a href="#">Repositório GitHub</a>
-                    <a href="#">Site do projeto1</a>
+          <div class="editor">
+            <div class="editor-topo">
+              <span class="editor-dots"><i></i><i></i><i></i></span>
+              <span class="editor-arquivo">index.html</span>
+              <span class="editor-marca">HTML</span>
             </div>
-
-            <div class="card">
-                <h3>Projeto 2</h3>
-
-                <img src="#" alt="prévia do projeto">
-
-                    <p>"Descrição do projeto aqui."</p>
-                    <a href="#">Repositório GitHub</a>
-                    <a href="#">Site do projeto2</a>
+            <pre class="editor-codigo"><code><span class="linha"><span class="tok-pont">&lt;</span><span class="tok-tag">article</span> <span class="tok-attr">class</span><span class="tok-pont">=</span><span class="tok-str">"perfil"</span><span class="tok-pont">&gt;</span></span>
+<span class="linha">  <span class="tok-pont">&lt;</span><span class="tok-tag">p</span> <span class="tok-attr">class</span><span class="tok-pont">=</span><span class="tok-str">"saudacao"</span><span class="tok-pont">&gt;</span>Olá, eu sou<span class="tok-pont">&lt;/</span><span class="tok-tag">p</span><span class="tok-pont">&gt;</span></span>
+<span class="linha linha--ativa">  <span class="tok-pont">&lt;</span><span class="tok-tag">h1</span> <span class="tok-attr">class</span><span class="tok-pont">=</span><span class="tok-str">"nome"</span><span class="tok-pont">&gt;</span>Italo Prado<span class="tok-pont">&lt;/</span><span class="tok-tag">h1</span><span class="tok-pont">&gt;</span></span>
+<span class="linha">  <span class="tok-pont">&lt;</span><span class="tok-tag">p</span> <span class="tok-attr">class</span><span class="tok-pont">=</span><span class="tok-str">"cargo"</span><span class="tok-pont">&gt;</span></span>
+<span class="linha">    Desenvolvedor Front-end Júnior</span>
+<span class="linha">  <span class="tok-pont">&lt;/</span><span class="tok-tag">p</span><span class="tok-pont">&gt;</span></span>
+<span class="linha"><span class="tok-pont">&lt;/</span><span class="tok-tag">article</span><span class="tok-pont">&gt;</span></span></code></pre>
+            <div class="editor-rodape">
+              <span>portfólio pessoal</span>
+              <span>0 dependências</span>
             </div>
-            
-        </section>
+          </div>
 
-        <!-- CONTATOS -->
-        <section class="contatos" id="contatos">
-            <h2>Contatos</h2>
-            <ul>
-                <li><a href="https://github.com/ipsant" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-                <li><a href="#">LinkedIn</a></li>
-                <li><a href="mailto:italo@outlook.com">italo@outlook.com</a></li>
+          <svg class="selo" viewBox="0 0 160 160" focusable="false">
+            <defs>
+              <path id="selo-caminho" d="M 80,80 m -57,0 a 57,57 0 1,1 114,0 a 57,57 0 1,1 -114,0" fill="none"></path>
+            </defs>
+            <circle class="selo-fundo" cx="80" cy="80" r="76"></circle>
+            <circle class="selo-aro" cx="80" cy="80" r="66"></circle>
+            <text class="selo-texto"><textPath href="#selo-caminho" startOffset="0">FRONT-END JÚNIOR · HTML · CSS · JAVASCRIPT · </textPath></text>
+            <g class="selo-estrela" transform="translate(80 80)">
+              <path d="M0 -24V24M-20.8 -12L20.8 12M-20.8 12L20.8 -12"></path>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao secao--sobre" id="sobre" data-secao aria-labelledby="titulo-sobre" tabindex="-1">
+      <div class="container">
+        <div class="sobre-grade">
+          <div class="sobre-conteudo" data-reveal>
+            <p class="rotulo"><span class="rotulo-numero">01</span> Sobre</p>
+            <h2 class="titulo-secao" id="titulo-sobre">Interface boa é a que <em>funciona para todo mundo.</em></h2>
+            <p class="sobre-destaque">Sou Italo Prado, desenvolvedor front-end júnior.</p>
+            <p class="sobre-texto">Gosto de transformar ideias em páginas bem estruturadas, que se adaptam a qualquer tela e fazem sentido para quem navega com mouse, toque, teclado ou leitor de tela.</p>
+            <p class="sobre-texto">Trabalho com HTML, CSS e JavaScript, uso Git para versionar o que construo e GitHub para organizar meus repositórios. Este portfólio é o meu projeto em destaque: foi construído do zero, sem frameworks nem dependências externas, para colocar essas decisões em prática.</p>
+          </div>
+
+          <aside class="ficha" aria-label="Resumo profissional" data-reveal="1">
+            <div class="ficha-topo">
+              <span class="ficha-simbolo" aria-hidden="true">IP</span>
+              <div>
+                <p class="ficha-rotulo">Resumo profissional</p>
+                <p class="ficha-titulo">Ficha rápida</p>
+              </div>
+            </div>
+            <dl class="ficha-lista">
+              <div class="ficha-linha">
+                <dt>Nome</dt>
+                <dd>Italo Prado</dd>
+              </div>
+              <div class="ficha-linha">
+                <dt>Função</dt>
+                <dd>Desenvolvedor Front-end Júnior</dd>
+              </div>
+              <div class="ficha-linha">
+                <dt>Stack</dt>
+                <dd>HTML, CSS, JavaScript, Git e GitHub</dd>
+              </div>
+              <div class="ficha-linha">
+                <dt>Foco</dt>
+                <dd>Interfaces acessíveis e responsivas</dd>
+              </div>
+              <div class="ficha-linha">
+                <dt>Contato</dt>
+                <dd><a class="link-sublinhado" href="mailto:italoprado@outlook.com">italoprado@outlook.com</a></dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+
+        <ul class="principios" aria-label="Princípios de trabalho">
+          <li class="principio" data-reveal="0">
+            <span class="principio-numero" aria-hidden="true">01</span>
+            <h3>Semântica primeiro</h3>
+            <p>HTML bem estruturado para que navegadores, buscadores e tecnologias assistivas entendam o conteúdo.</p>
+          </li>
+          <li class="principio" data-reveal="1">
+            <span class="principio-numero" aria-hidden="true">02</span>
+            <h3>Acessível por padrão</h3>
+            <p>Foco visível, contraste adequado, navegação por teclado e respeito às preferências de movimento.</p>
+          </li>
+          <li class="principio" data-reveal="2">
+            <span class="principio-numero" aria-hidden="true">03</span>
+            <h3>Simples de manter</h3>
+            <p>CSS organizado com variáveis e JavaScript sem dependências desnecessárias.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="secao secao--habilidades" id="habilidades" data-secao aria-labelledby="titulo-habilidades" tabindex="-1">
+      <div class="container">
+        <header class="cabecalho-secao" data-reveal>
+          <p class="rotulo"><span class="rotulo-numero">02</span> Habilidades</p>
+          <div class="cabecalho-secao-grade">
+            <h2 class="titulo-secao" id="titulo-habilidades">Cinco ferramentas, <em>uma base sólida.</em></h2>
+            <p class="lead">O essencial para construir páginas claras, acessíveis e fáceis de manter, do HTML ao versionamento no GitHub.</p>
+          </div>
+        </header>
+
+        <ul class="habilidades-grade">
+          <li class="habilidade-card" data-reveal="0">
+            <div class="habilidade-topo">
+              <span class="habilidade-icone" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m8.5 7.5-5 4.5 5 4.5M15.5 7.5l5 4.5-5 4.5M13.6 5.5l-3.2 13"></path></svg>
+              </span>
+              <span class="habilidade-indice" aria-hidden="true">01</span>
+            </div>
+            <p class="habilidade-categoria">Estrutura</p>
+            <h3>HTML</h3>
+            <p class="habilidade-texto">Conteúdo semântico, formulários acessíveis e uma organização que faz sentido para pessoas e para buscadores.</p>
+            <code class="habilidade-exemplo">&lt;section aria-labelledby="..."&gt;</code>
+          </li>
+
+          <li class="habilidade-card" data-reveal="1">
+            <div class="habilidade-topo">
+              <span class="habilidade-icone" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3.2c3.1 3.6 5.6 6.4 5.6 9.6a5.6 5.6 0 0 1-11.2 0c0-3.2 2.5-6 5.6-9.6Z"></path><path d="M9.4 13.4a2.6 2.6 0 0 0 2.6 2.6"></path></svg>
+              </span>
+              <span class="habilidade-indice" aria-hidden="true">02</span>
+            </div>
+            <p class="habilidade-categoria">Estilo</p>
+            <h3>CSS</h3>
+            <p class="habilidade-texto">Layouts responsivos, variáveis, temas claro e escuro e animações que respeitam quem prefere menos movimento.</p>
+            <code class="habilidade-exemplo">clamp(2rem, 5vw, 4rem)</code>
+          </li>
+
+          <li class="habilidade-card" data-reveal="2">
+            <div class="habilidade-topo">
+              <span class="habilidade-icone" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M13 2.5 5.5 13.2h5.3L10 21.5l8.5-11.7h-5.7L13 2.5Z"></path></svg>
+              </span>
+              <span class="habilidade-indice" aria-hidden="true">03</span>
+            </div>
+            <p class="habilidade-categoria">Interação</p>
+            <h3>JavaScript</h3>
+            <p class="habilidade-texto">Menu acessível, validação de formulários, preferências salvas no navegador e cuidado com quem usa o teclado.</p>
+            <code class="habilidade-exemplo">document.querySelector("...")</code>
+          </li>
+
+          <li class="habilidade-card habilidade-card--metade" data-reveal="0">
+            <div class="habilidade-topo">
+              <span class="habilidade-icone" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="6.5" cy="5.5" r="2.2"></circle><circle cx="6.5" cy="18.5" r="2.2"></circle><circle cx="17.5" cy="8.5" r="2.2"></circle><path d="M6.5 7.7v8.6M17.5 10.7v1.6a4.6 4.6 0 0 1-4.6 4.6H8.7"></path></svg>
+              </span>
+              <span class="habilidade-indice" aria-hidden="true">04</span>
+            </div>
+            <p class="habilidade-categoria">Versionamento</p>
+            <h3>Git</h3>
+            <p class="habilidade-texto">Histórico de mudanças organizado e segurança para evoluir o código sem medo de perder o que já funciona.</p>
+            <code class="habilidade-exemplo">git commit -m "feat: ..."</code>
+          </li>
+
+          <li class="habilidade-card habilidade-card--metade" data-reveal="1">
+            <div class="habilidade-topo">
+              <span class="habilidade-icone" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5.5 4.5A2.5 2.5 0 0 1 8 2h10.5v16.5H8A2.5 2.5 0 0 0 5.5 21V4.5Z"></path><path d="M5.5 18.5A2.5 2.5 0 0 1 8 16h10.5"></path><path d="M9.5 6.5h5M9.5 10h3.5"></path></svg>
+              </span>
+              <span class="habilidade-indice" aria-hidden="true">05</span>
+            </div>
+            <p class="habilidade-categoria">Colaboração</p>
+            <h3>GitHub</h3>
+            <p class="habilidade-texto">Repositórios organizados e o fluxo de trabalho com branches, commits e pull requests.</p>
+            <code class="habilidade-exemplo">git push origin main</code>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="secao secao--projeto" id="projeto" data-secao aria-labelledby="titulo-projeto" tabindex="-1">
+      <div class="container">
+        <header class="cabecalho-secao" data-reveal>
+          <p class="rotulo"><span class="rotulo-numero">03</span> Projeto em destaque</p>
+          <div class="cabecalho-secao-grade">
+            <h2 class="titulo-secao" id="titulo-projeto">Feito à mão, <em>do zero.</em></h2>
+            <p class="lead">Sem frameworks, sem bibliotecas e sem atalhos. Este portfólio é a prova prática do que está na seção anterior.</p>
+          </div>
+        </header>
+
+        <article class="projeto-destaque" data-reveal>
+          <div class="projeto-visual" aria-hidden="true">
+            <div class="mini-janela">
+              <div class="mini-barra">
+                <span class="mini-dots"><i></i><i></i><i></i></span>
+                <span class="mini-endereco">italo prado · portfólio</span>
+                <span class="mini-barra-fim"></span>
+              </div>
+              <div class="mini-pagina">
+                <div class="mini-topo">
+                  <span class="mini-logo">IP</span>
+                  <span class="mini-menu"><i></i><i></i><i></i><i></i></span>
+                  <span class="mini-tema"></span>
+                </div>
+                <div class="mini-hero">
+                  <div class="mini-texto">
+                    <span class="mini-rotulo"></span>
+                    <p class="mini-nome"><span>Italo</span><span class="mini-nome-linha"><em>Prado</em><i>*</i></span></p>
+                    <span class="mini-cargo"></span>
+                    <span class="mini-linha"></span>
+                    <span class="mini-linha mini-linha--curta"></span>
+                    <span class="mini-botoes"><i></i><i></i></span>
+                  </div>
+                  <div class="mini-arte">
+                    <span class="mini-code"><i></i><i></i><i></i><i></i><i></i></span>
+                    <span class="mini-selo">*</span>
+                  </div>
+                </div>
+                <div class="mini-faixa"><span></span><span></span><span></span><span></span><span></span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="projeto-conteudo">
+            <ul class="projeto-tags" aria-label="Tecnologias e status do projeto">
+              <li class="tag tag--destaque">Projeto real</li>
+              <li class="tag">HTML</li>
+              <li class="tag">CSS</li>
+              <li class="tag">JavaScript</li>
             </ul>
-        </section>
-    </main>
+            <h3 class="projeto-titulo">Portfólio pessoal</h3>
+            <p class="projeto-texto">Site estático de uma página, criado para apresentar meu trabalho e mostrar, na prática, o que sei fazer com as bases do front-end. Todo o visual, as interações e os cuidados de acessibilidade foram desenvolvidos para este projeto.</p>
+            <ul class="projeto-lista">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.2 4.2L19 7"></path></svg>
+                <span>Identidade visual autoral com tema claro e escuro</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.2 4.2L19 7"></path></svg>
+                <span>Layout responsivo para celular, tablet e desktop</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.2 4.2L19 7"></path></svg>
+                <span>Menu mobile e navegação por teclado</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.2 4.2L19 7"></path></svg>
+                <span>Formulário com validação acessível e envio pelo aplicativo de e-mail</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.2 4.2L19 7"></path></svg>
+                <span>Animações desligadas para quem prefere menos movimento</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.2 4.2L19 7"></path></svg>
+                <span>Nenhuma dependência externa: HTML, CSS e JavaScript puros</span>
+              </li>
+            </ul>
+          </div>
+        </article>
 
-    <!-- FOOTER -->
-    <footer>
-        <p>
-            &copy; 2026 Ítalo Prado - Desenvolvido com HTML e CSS
-        </p>
-    </footer>    
+        <aside class="projeto-futuro" aria-labelledby="titulo-futuro" data-reveal="1">
+          <div class="futuro-simbolo" aria-hidden="true">+</div>
+          <div class="futuro-conteudo">
+            <p class="rotulo">Em construção</p>
+            <h3 id="titulo-futuro">Próximos projetos</h3>
+            <p>Este espaço está reservado para os próximos trabalhos. Quando eles existirem de verdade, aparecem por aqui. Enquanto isso, o Portfólio pessoal já funciona neste próprio site.</p>
+          </div>
+          <span class="futuro-selo">Espaço reservado</span>
+        </aside>
+      </div>
+    </section>
+
+    <section class="secao secao--contato" id="contato" data-secao aria-labelledby="titulo-contato" tabindex="-1">
+      <div class="container">
+        <header class="cabecalho-secao" data-reveal>
+          <p class="rotulo"><span class="rotulo-numero">04</span> Contato</p>
+          <div class="cabecalho-secao-grade">
+            <h2 class="titulo-secao" id="titulo-contato">Vamos <em>conversar?</em></h2>
+            <p class="lead">Tem uma oportunidade, projeto ou dúvida? Me escreva contando o que você precisa. A conversa continua por e-mail.</p>
+          </div>
+        </header>
+
+        <div class="contato-grade">
+          <div class="contato-info" data-reveal>
+            <div class="contato-email">
+              <p class="contato-email-rotulo">E-mail direto</p>
+              <a class="contato-email-endereco" href="mailto:italoprado@outlook.com">italoprado@outlook.com</a>
+              <button class="botao botao--secundario botao-copiar" id="botao-copiar" type="button" data-email="italoprado@outlook.com">
+                <svg class="icone-acao icone-copiar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                <svg class="icone-acao icone-copiado" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.2 4.2L19 7"></path></svg>
+                <span data-rotulo-copia>Copiar e-mail</span>
+              </button>
+              <p class="feedback-copia" id="feedback-copia" role="status" aria-live="polite"></p>
+            </div>
+
+            <div class="aviso-mailto">
+              <span class="aviso-icone" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 7.5h.01"></path></svg>
+              </span>
+              <div>
+                <p class="aviso-titulo">Como funciona o formulário</p>
+                <p>Este site é estático e não envia dados para nenhum servidor. Ao clicar no botão, o seu aplicativo de e-mail será aberto com a mensagem pronta. O envio só acontece depois que você confirmar por lá.</p>
+              </div>
+            </div>
+          </div>
+
+          <form class="formulario" id="form-contato" action="mailto:italoprado@outlook.com" method="post" enctype="text/plain" data-reveal="1">
+            <h3 class="formulario-titulo">Mande uma mensagem</h3>
+
+            <div class="campo">
+              <label for="nome">Nome <span class="campo-marcador">obrigatório</span></label>
+              <input id="nome" name="nome" type="text" autocomplete="name" placeholder="Como posso te chamar?" required aria-describedby="erro-nome">
+              <p class="campo-erro" id="erro-nome" hidden></p>
+            </div>
+
+            <div class="campo">
+              <label for="email">E-mail <span class="campo-marcador">obrigatório</span></label>
+              <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="voce@exemplo.com" required aria-describedby="erro-email">
+              <p class="campo-erro" id="erro-email" hidden></p>
+            </div>
+
+            <div class="campo">
+              <label for="mensagem">Mensagem <span class="campo-marcador campo-marcador--opcional">opcional</span></label>
+              <textarea id="mensagem" name="mensagem" rows="5" placeholder="Conte um pouco sobre a oportunidade ou projeto."></textarea>
+            </div>
+
+            <button class="botao botao--primario formulario-enviar" type="submit">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="m4 7 8 6 8-6"></path></svg>
+              Abrir e-mail com a mensagem
+            </button>
+            <p class="formulario-status" id="status-formulario" role="status" aria-live="polite"></p>
+            <p class="formulario-nota">O botão abre o seu aplicativo de e-mail com o texto preenchido. Você revisa e decide se quer enviar.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape-interno">
+      <a class="marca marca--rodape" href="#inicio" aria-label="Italo Prado, voltar ao início">
+        <span class="marca-simbolo" aria-hidden="true">IP</span>
+        <span class="marca-nome">Italo Prado</span>
+      </a>
+      <p class="rodape-frase">Feito com HTML, CSS e JavaScript puros, sem frameworks.</p>
+      <p class="rodape-copia">© <span id="ano-atual">2026</span> Italo Prado</p>
+      <a class="rodape-topo" href="#inicio">Voltar ao topo <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
 </body>
 </html>
