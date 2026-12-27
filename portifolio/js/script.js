@@ -5,7 +5,7 @@
 
   const raiz = document.documentElement;
   const CHAVE_TEMA = 'italo-portfolio-tema';
-  const EMAIL_CONTATO = 'italicoprado@outlook.com';
+  const EMAIL_CONTATO = 'italoprado@outlook.com';
   const prefereMenosMovimento = window.matchMedia('(prefers-reduced-motion: reduce)');
   const prefereTemaClaro = window.matchMedia('(prefers-color-scheme: light)');
   const telaMobile = window.matchMedia('(max-width: 880px)');
