@@ -1,0 +1,41 @@
+@charset "UTF-8";
+
+* {
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    
+}
+
+.calc {
+    display: flex;
+    flex-direction: column;
+    max-width: 320px;
+    width: 100%;
+    padding: 16px;
+    border: 2px solid black;
+    gap: 12px;
+    margin: 40px auto;
+    justify-content: center;
+    align-items: center;
+    border-color: black;
+}
+
+#visor {
+    width: 100%;
+}
+
+.button {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    width: 100%;
+}
+
+.button .zero {
+    grid-column: 2 / 4;
+    justify-self: center;
+    width: 50%;
+}
