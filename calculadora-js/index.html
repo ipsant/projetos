@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora em JS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="calculadora">
+        <div class="visor">
+            <span id="resultado">0</span>
+        </div>
+
+        <div class="botoes">
+            <button class="operador" id="limpar">C</button>
+            <button class="operador" id="apagar">⌫</button>
+            <button class="operador" data-operacao="/">/</button>
+            <button class="operador" data-operacao="*">x</button>
+
+            <button data-numero="7">7</button>
+            <button data-numero="8">8</button>
+            <button data-numero="9">9</button>
+            <button class="operador" data-operacao="-">-</button>
+
+            <button data-numero="4">4</button>
+            <button data-numero="5">5</button>
+            <button data-numero="6">6</button>
+            <button class="operador" data-operacao="+">+</button>
+
+            <button data-numero="1">1</button>
+            <button data-numero="2">2</button>
+            <button data-numero="3">3</button>
+            <button class="igual" id="calcular">=</button>
+
+            <button class="zero" data-numero="0">0</button>
+            <button data-numero=".">.</button>
+
+        </div>
+
+    </main>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
